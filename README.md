@@ -4,12 +4,12 @@ FlyMe2TheMoon remake project in Godot. Vibecoded by Gemini 3.5 Flash. Supervised
 ## Current status: around 40%
 
 What works:
-- Initial game boot (directly to level 1)
-- All level implemented, playable
+- Partial menu
+- The majority of levels fully playable
+- Some story audio and text
 
 What don't:
 - Proper control (can control but not so convenient/matching to the old game)
-- Story audio and text
 - A working menu, settings, as well as progress save
 - Level layout matching those of the original game
 - Anything you would expect in a complete game; this is very much a PoC now
@@ -26,10 +26,12 @@ Or you can just download a decrypted IPA from the internet. I mean, who cares?
 Load the /project/project.godot in Godot. Press F5/click the small triangle button the upper right to play.
 
 ## To-do:
-- [ ] Add a menu, a settings
+- [x] Add a menu, a settings
 - [ ] Implement a save feature
-- [ ] Fix the layout
-- [ ] Add audio and story text
+- [x] Fix the layout
+- [x] Add audio and story text
+- [ ] Proper, original-like gameplay (level, control,...)
+- [ ] Fix the menu
 
 ## Contribute
  Feel free to send PRs! You just need to test if it works, as well as a proper writeup. We don't care if it's AI or not anyway.
