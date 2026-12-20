@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://c8m3v1q4r5t6y"]
+
+[ext_resource type="Script" uid="uid://dmqy07eofean3" path="res://scripts/PauseMenu.gd" id="1_pause"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=321013858]
+process_mode = 3
+layer = 15
+script = ExtResource("1_pause")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1053490190]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.03, 0.09, 0.68)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1271743073]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="CenterContainer" unique_id=587107028]
+custom_minimum_size = Vector2(540, 685)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=531376822]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -185.0
+offset_right = 195.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LabelTitle" type="Label" parent="CenterContainer/Panel/VBox" unique_id=275398497]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.18, 0.3, 1)
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
+horizontal_alignment = 1
+
+[node name="BtnResume" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=1687499940]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnRestart" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=1447922591]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnLevelSelect" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=1624238271]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="LabelLvlSel" type="Label" parent="CenterContainer/Panel/VBox/BtnLevelSelect" unique_id=426390949]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.3, 0.55, 0.9)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 24
+text = "LEVEL SELECT"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BtnMainMenu" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=2064692465]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5

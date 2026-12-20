@@ -1,0 +1,244 @@
+[gd_scene format=3 uid="uid://dnax4n2b1v6c8"]
+
+[ext_resource type="Script" uid="uid://ba2miutkdyb1l" path="res://scripts/OptionsMenu.gd" id="1_opts"]
+
+[node name="OptionsMenu" type="CanvasLayer" unique_id=1054996087]
+process_mode = 3
+layer = 15
+script = ExtResource("1_opts")
+
+[node name="BackgroundCG" type="TextureRect" parent="." unique_id=1971619166]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=28754086]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.01, 0.03, 0.09, 0.4)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=776540893]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="TextureRect" parent="CenterContainer" unique_id=593316017]
+custom_minimum_size = Vector2(540, 690)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/Panel" unique_id=1158501369]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -195.0
+offset_top = -195.0
+offset_right = 195.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LabelTitle" type="Label" parent="CenterContainer/Panel/VBox" unique_id=74488647]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.18, 0.3, 1)
+theme_override_font_sizes/font_size = 30
+text = "OPTIONS"
+horizontal_alignment = 1
+
+[node name="BtnMusic" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=614457811]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnSound" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=39829097]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnCredits" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=1069777541]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnReset" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=1115085403]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnBack" type="TextureButton" parent="CenterContainer/Panel/VBox" unique_id=425201952]
+custom_minimum_size = Vector2(360, 74)
+layout_mode = 2
+size_flags_horizontal = 4
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="ResetConfirmLayer" type="Control" parent="." unique_id=1109443285]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="ResetConfirmLayer" unique_id=1116825830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="Center" type="CenterContainer" parent="ResetConfirmLayer" unique_id=226214958]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ConfirmPanel" type="TextureRect" parent="ResetConfirmLayer/Center" unique_id=1586287504]
+custom_minimum_size = Vector2(520, 320)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="ResetConfirmLayer/Center/ConfirmPanel" unique_id=303333124]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -110.0
+offset_right = 210.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="LabelMsg" type="Label" parent="ResetConfirmLayer/Center/ConfirmPanel/VBox" unique_id=813430196]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.18, 0.3, 1)
+theme_override_font_sizes/font_size = 22
+text = "Are you sure you want to reset your progress?"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="HBox" type="HBoxContainer" parent="ResetConfirmLayer/Center/ConfirmPanel/VBox" unique_id=888532728]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="BtnYes" type="TextureButton" parent="ResetConfirmLayer/Center/ConfirmPanel/VBox/HBox" unique_id=2063293105]
+custom_minimum_size = Vector2(180, 62)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="BtnNo" type="TextureButton" parent="ResetConfirmLayer/Center/ConfirmPanel/VBox/HBox" unique_id=1600826291]
+custom_minimum_size = Vector2(180, 62)
+layout_mode = 2
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="CreditsOverlay" type="Control" parent="." unique_id=951511657]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreditsBg" type="TextureRect" parent="CreditsOverlay" unique_id=408474997]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Scroll" type="ScrollContainer" parent="CreditsOverlay" unique_id=1211533396]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 80.0
+offset_bottom = -120.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="List" type="VBoxContainer" parent="CreditsOverlay/Scroll" unique_id=255722996]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="TopTrim" type="TextureRect" parent="CreditsOverlay" unique_id=458636931]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 76.0
+grow_horizontal = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomTrim" type="TextureRect" parent="CreditsOverlay" unique_id=1935634413]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -245.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnCreditsBack" type="TextureButton" parent="CreditsOverlay" unique_id=1604892060]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -96.0
+offset_right = 140.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+ignore_texture_size = true
+stretch_mode = 5

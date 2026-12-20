@@ -1,98 +1,41 @@
-[gd_scene load_steps=4 format=3 uid="uid://d3yq8u71v5w2a"]
+[gd_scene format=3 uid="uid://d3yq8u71v5w2a"]
 
-[ext_resource type="Script" path="res://scripts/Main.gd" id="1_main"]
-[ext_resource type="Script" path="res://scripts/CocosLevel.gd" id="2_level"]
-[ext_resource type="PackedScene" path="res://scenes/Kiana.tscn" id="3_kiana"]
+[ext_resource type="Script" uid="uid://dhvlchku8omtx" path="res://scripts/Main.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://td5536pjtijj" path="res://scripts/CocosLevel.gd" id="2_level"]
+[ext_resource type="PackedScene" uid="uid://c5q3b2r1u7v8w" path="res://scenes/Kiana.tscn" id="3_kiana"]
+[ext_resource type="PackedScene" uid="uid://df6s3e4k8qm01" path="res://scenes/MainMenu.tscn" id="4_main_menu"]
+[ext_resource type="PackedScene" uid="uid://c6l8waq2m1n02" path="res://scenes/LevelSelect.tscn" id="5_lvl_sel"]
+[ext_resource type="PackedScene" uid="uid://dm0k1p8rar2s3" path="res://scenes/InGameHUD.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://c8m3v1q4r5t6y" path="res://scenes/PauseMenu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://bv5n2m8q7w1e4" path="res://scenes/VictoryScreen.tscn" id="8_victory"]
+[ext_resource type="PackedScene" uid="uid://dnax4n2b1v6c8" path="res://scenes/OptionsMenu.tscn" id="9_opts"]
+[ext_resource type="PackedScene" uid="uid://b2x7d1f5yranm" path="res://scenes/DialogueBox.tscn" id="10_dialogue"]
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=543791148]
 script = ExtResource("1_main")
 
-[node name="CocosLevel" type="Node2D" parent="."]
+[node name="CocosLevel" type="Node2D" parent="." unique_id=864037926]
 script = ExtResource("2_level")
 player_scene = ExtResource("3_kiana")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="MainMenu" parent="." unique_id=671238374 instance=ExtResource("4_main_menu")]
 
-[node name="Margin" type="MarginContainer" parent="HUD"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 50.0
-grow_horizontal = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
-
-[node name="VBox" type="VBoxContainer" parent="HUD/Margin"]
-layout_mode = 2
-
-[node name="HBox" type="HBoxContainer" parent="HUD/Margin/VBox"]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="LabelLevel" type="Label" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Level 01"
-
-[node name="LabelStars" type="Label" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "★ 0"
-
-[node name="LabelCrystals" type="Label" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "◆ 0"
-
-[node name="Spacer" type="Control" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="BtnPrev" type="Button" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-text = " < "
-
-[node name="BtnRestart" type="Button" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-text = " Restart "
-
-[node name="BtnNext" type="Button" parent="HUD/Margin/VBox/HBox"]
-layout_mode = 2
-text = " > "
-
-[node name="VictoryPanel" type="PanelContainer" parent="HUD"]
+[node name="LevelSelect" parent="." unique_id=586881565 instance=ExtResource("5_lvl_sel")]
 visible = false
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -120.0
-offset_top = -80.0
-offset_right = 120.0
-offset_bottom = 80.0
-grow_horizontal = 2
-grow_vertical = 2
 
-[node name="VBox" type="VBoxContainer" parent="HUD/VictoryPanel"]
-layout_mode = 2
-theme_override_constants/separation = 12
-alignment = 1
+[node name="InGameHUD" parent="." unique_id=1272232264 instance=ExtResource("6_hud")]
+visible = false
 
-[node name="Label" type="Label" parent="HUD/VictoryPanel/VBox"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "Level Complete!"
-horizontal_alignment = 1
+[node name="PauseMenu" parent="." unique_id=1514911614 instance=ExtResource("7_pause")]
+visible = false
 
-[node name="BtnNextLevel" type="Button" parent="HUD/VictoryPanel/VBox"]
-layout_mode = 2
-text = "Next Level"
+[node name="VictoryScreen" parent="." unique_id=1485888753 instance=ExtResource("8_victory")]
+visible = false
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="OptionsMenu" parent="." unique_id=1944004816 instance=ExtResource("9_opts")]
+visible = false
 
-[connection signal="pressed" from="HUD/Margin/VBox/HBox/BtnPrev" to="." method="_on_btn_prev_pressed"]
-[connection signal="pressed" from="HUD/Margin/VBox/HBox/BtnRestart" to="." method="_on_btn_restart_pressed"]
-[connection signal="pressed" from="HUD/Margin/VBox/HBox/BtnNext" to="." method="_on_btn_next_pressed"]
-[connection signal="pressed" from="HUD/VictoryPanel/VBox/BtnNextLevel" to="." method="_on_btn_next_pressed"]
+[node name="DialogueBox" parent="." unique_id=1754181529 instance=ExtResource("10_dialogue")]
+visible = false
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=774507620]

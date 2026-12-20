@@ -1,0 +1,107 @@
+[gd_scene format=3 uid="uid://dm0k1p8rar2s3"]
+
+[ext_resource type="Script" uid="uid://ckvmx1pyeixbq" path="res://scripts/InGameHUD.gd" id="1_hud"]
+
+[node name="InGameHUD" type="CanvasLayer" unique_id=98729580]
+layer = 5
+script = ExtResource("1_hud")
+
+[node name="TopBar" type="MarginContainer" parent="." unique_id=1265975904]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 68.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="HBox" type="HBoxContainer" parent="TopBar" unique_id=1930328588]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LevelContainer" type="HBoxContainer" parent="TopBar/HBox" unique_id=778404752]
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="LabelLevel" type="Label" parent="TopBar/HBox/LevelContainer" unique_id=934478813]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 22
+text = "Level 01"
+
+[node name="StarsContainer" type="HBoxContainer" parent="TopBar/HBox" unique_id=2053274498]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Star1" type="TextureRect" parent="TopBar/HBox/StarsContainer" unique_id=277454065]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="TopBar/HBox/StarsContainer" unique_id=672195471]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="TopBar/HBox/StarsContainer" unique_id=228555969]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="CrystalsContainer" type="HBoxContainer" parent="TopBar/HBox" unique_id=1222395838]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Icon" type="TextureRect" parent="TopBar/HBox/CrystalsContainer" unique_id=304354108]
+custom_minimum_size = Vector2(24, 30)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelCrystals" type="Label" parent="TopBar/HBox/CrystalsContainer" unique_id=1080487496]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+text = "0"
+
+[node name="TimeContainer" type="HBoxContainer" parent="TopBar/HBox" unique_id=2094759631]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TimeIcon" type="TextureRect" parent="TopBar/HBox/TimeContainer" unique_id=175189946]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+size_flags_vertical = 4
+expand_mode = 1
+stretch_mode = 5
+
+[node name="LabelTime" type="Label" parent="TopBar/HBox/TimeContainer" unique_id=1242181165]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "0.0s"
+
+[node name="SpacerFill" type="Control" parent="TopBar/HBox" unique_id=403705332]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BtnPause" type="TextureButton" parent="TopBar/HBox" unique_id=165206263]
+custom_minimum_size = Vector2(46, 46)
+layout_mode = 2
+size_flags_vertical = 4
+ignore_texture_size = true
+stretch_mode = 5

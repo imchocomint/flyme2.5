@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://b2x7d1f5yranm"]
+
+[ext_resource type="Script" uid="uid://t2e1vdasikby" path="res://scripts/DialogueBox.gd" id="1_script"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+bg_color = Color(0.06, 0.08, 0.14, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.35, 0.65, 0.95, 0.85)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+shadow_size = 6
+
+[node name="DialogueBox" type="CanvasLayer" unique_id=1448180328]
+layer = 95
+script = ExtResource("1_script")
+
+[node name="RootControl" type="Control" parent="." unique_id=1136880595]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BottomMargin" type="MarginContainer" parent="RootControl" unique_id=756520360]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelCard" type="PanelContainer" parent="RootControl/BottomMargin" unique_id=1589673245]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="HBox" type="HBoxContainer" parent="RootControl/BottomMargin/PanelCard" unique_id=962687380]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PortraitMargin" type="MarginContainer" parent="RootControl/BottomMargin/PanelCard/HBox" unique_id=1343771795]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 8
+
+[node name="Portrait" type="TextureRect" parent="RootControl/BottomMargin/PanelCard/HBox/PortraitMargin" unique_id=1191426092]
+custom_minimum_size = Vector2(85, 105)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/BottomMargin/PanelCard/HBox" unique_id=1988367245]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 4
+alignment = 1
+
+[node name="LabelName" type="Label" parent="RootControl/BottomMargin/PanelCard/HBox/VBox" unique_id=1130866743]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Kiana Kaslana"
+
+[node name="RichText" type="RichTextLabel" parent="RootControl/BottomMargin/PanelCard/HBox/VBox" unique_id=1578842922]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Sample dialogue line..."
+scroll_active = false
+autowrap_mode = 2
+
+[node name="PromptHBox" type="HBoxContainer" parent="RootControl/BottomMargin/PanelCard/HBox/VBox" unique_id=1204150132]
+layout_mode = 2
+alignment = 2
+
+[node name="PromptIcon" type="Label" parent="RootControl/BottomMargin/PanelCard/HBox/VBox/PromptHBox" unique_id=1203826591]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.85, 1, 0.8)
+theme_override_font_sizes/font_size = 12
+text = "▼ Tap to continue"
+
+[node name="BtnSkip" type="Button" parent="RootControl/BottomMargin/PanelCard" unique_id=1376057065]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 12
+text = " Skip >> "
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=824877374]
+volume_db = -2.0
